@@ -1,0 +1,479 @@
+{
+  "_doc": "Shared item catalogue for the survival simulation. 'mesh' is the Poly Haven model folder imported under /Game/AlienPlanet/Props. Effects are applied by the harness when an agent uses the item.",
+  "items": {
+    "water_jug": {
+      "label": "water jug",
+      "mesh": "plastic_bottle_gallon",
+      "carry": true,
+      "uses": 4,
+      "effects": {
+        "thirst": -35
+      },
+      "desc": "Clear plastic jug of drinking water from the ship stores."
+    },
+    "water_can": {
+      "label": "water canister",
+      "mesh": "plastic_jerrycan",
+      "carry": true,
+      "uses": 8,
+      "effects": {
+        "thirst": -35
+      },
+      "desc": "Big jerrycan. Can be filled with lake water (needs boiling to be safe)."
+    },
+    "ration_can": {
+      "label": "ration can",
+      "mesh": "russian_food_cans_01",
+      "carry": true,
+      "uses": 2,
+      "effects": {
+        "hunger": -40
+      },
+      "desc": "Tinned emergency rations."
+    },
+    "medkit": {
+      "label": "medical kit",
+      "mesh": "medical_box",
+      "carry": true,
+      "uses": 3,
+      "effects": {
+        "health": 35
+      },
+      "desc": "First aid box: bandages, antiseptic, painkillers."
+    },
+    "toolbox": {
+      "label": "toolbox",
+      "mesh": "metal_toolbox",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Engineer's toolbox. Needed for most repairs."
+    },
+    "wrench": {
+      "label": "wrench",
+      "mesh": "adjustable_wrench",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Adjustable wrench."
+    },
+    "hammer": {
+      "label": "hammer",
+      "mesh": "cross_pein_hammer",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Hammer."
+    },
+    "sledgehammer": {
+      "label": "sledgehammer",
+      "mesh": "sledgehammer_01",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Heavy sledgehammer, good for breaking open jammed panels."
+    },
+    "flashlight": {
+      "label": "signal flashlight",
+      "mesh": "signal_flashlight",
+      "carry": true,
+      "uses": -1,
+      "effects": {
+        "morale": 3
+      },
+      "desc": "Signal flashlight. Useful at night and for signalling."
+    },
+    "fuel_can": {
+      "label": "fuel canister",
+      "mesh": "metal_jerrycan",
+      "carry": true,
+      "uses": 3,
+      "effects": {},
+      "desc": "Metal jerrycan of generator fuel."
+    },
+    "propane": {
+      "label": "propane tank",
+      "mesh": "propane_tank",
+      "carry": true,
+      "uses": 6,
+      "effects": {},
+      "desc": "Propane for cooking, heating and boiling water."
+    },
+    "cables": {
+      "label": "power cables",
+      "mesh": "modular_electric_cables",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Bundle of heavy power cables salvaged from the hull."
+    },
+    "radio": {
+      "label": "radio transceiver",
+      "mesh": "vintage_radio_transceiver",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Damaged long-range transceiver. Needs repair and power to send a distress call."
+    },
+    "extinguisher": {
+      "label": "fire extinguisher",
+      "mesh": "korean_fire_extinguisher_01",
+      "carry": true,
+      "uses": 2,
+      "effects": {},
+      "desc": "Fire extinguisher."
+    },
+    "suitcase": {
+      "label": "personal case",
+      "mesh": "vintage_suitcase",
+      "carry": true,
+      "uses": -1,
+      "effects": {
+        "morale": 5
+      },
+      "desc": "Someone's personal belongings."
+    },
+    "generator": {
+      "label": "portable generator",
+      "mesh": "portable_generator",
+      "carry": false,
+      "uses": -1,
+      "effects": {},
+      "desc": "Portable generator. Too heavy to carry far. Runs about 6 hours on one fuel canister; powers lights and recharges power cells within 15 m.",
+      "power": {
+        "kind": "fuel",
+        "hours_per_fuel": 6
+      }
+    },
+    "supply_crate": {
+      "label": "supply crate",
+      "mesh": "old_military_crate",
+      "carry": false,
+      "uses": 1,
+      "effects": {},
+      "contains": [
+        "ration_can",
+        "ration_can",
+        "water_jug",
+        "medkit"
+      ],
+      "desc": "Sealed supply crate. Opening it reveals its contents."
+    },
+    "cargo_crate": {
+      "label": "cargo crate",
+      "mesh": "plastic_crate_01",
+      "carry": false,
+      "uses": 1,
+      "effects": {},
+      "contains": [
+        "cables",
+        "fuel_can",
+        "flashlight"
+      ],
+      "desc": "Cargo crate thrown out of the hold."
+    },
+    "fire_pit": {
+      "label": "fire pit",
+      "mesh": "stone_fire_pit",
+      "carry": false,
+      "uses": -1,
+      "effects": {
+        "morale": 4
+      },
+      "desc": "Stone ring for a camp fire. Warmth at night; boils water with propane or wood."
+    },
+    "power_cell": {
+      "label": "emergency power cell",
+      "mesh": "power_box_01",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "power": {
+        "kind": "battery",
+        "hours": 10
+      },
+      "desc": "Ship's emergency battery pack. About 10 hours of light for one floodlight; recharges next to a running generator."
+    },
+    "floodlight": {
+      "label": "floodlight rig",
+      "mesh": "flood_lights",
+      "carry": false,
+      "uses": -1,
+      "effects": {},
+      "light": {
+        "needs_power": true,
+        "radius_m": 32,
+        "intensity": 250000,
+        "color": [
+          1.0,
+          0.93,
+          0.82
+        ],
+        "height": 2.2
+      },
+      "desc": "Work floodlight on a stand. Needs a running generator or a switched-on power cell within 15 m."
+    },
+    "lantern": {
+      "label": "camp lantern",
+      "mesh": "wooden_lantern_01",
+      "carry": true,
+      "uses": -1,
+      "effects": {
+        "morale": 2
+      },
+      "light": {
+        "needs_power": false,
+        "hours": 14,
+        "radius_m": 12,
+        "intensity": 25000,
+        "color": [
+          1.0,
+          0.72,
+          0.42
+        ],
+        "height": 0.35
+      },
+      "desc": "Rechargeable camp lantern with its own battery (about 14 hours)."
+    },
+    "axe": {
+      "label": "axe",
+      "mesh": "wooden_axe_03",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Wood axe. Cuts branches and alien saplings."
+    },
+    "handsaw": {
+      "label": "handsaw",
+      "mesh": "handsaw_wood",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Handsaw for cutting poles and panels."
+    },
+    "shovel": {
+      "label": "spade",
+      "mesh": "rusted_spade_01",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Spade for digging a fire pit, latrine or a food plot."
+    },
+    "cooking_pot": {
+      "label": "cooking pot",
+      "mesh": "pot_enamel_01",
+      "carry": true,
+      "uses": -1,
+      "effects": {},
+      "desc": "Enamel pot. Food eaten within 8 m of a camp fire with the pot nearby is cooked: safe and more filling."
+    },
+    "food_pack": {
+      "label": "freeze-dried meal pack",
+      "mesh": "long_life_food",
+      "carry": true,
+      "uses": 3,
+      "effects": {
+        "hunger": -45,
+        "morale": 3
+      },
+      "desc": "Box of long-life meal pouches from the galley stores."
+    },
+    "firewood": {
+      "label": "bundle of dry branches",
+      "mesh": "dry_branches_medium_01",
+      "carry": true,
+      "uses": 1,
+      "effects": {},
+      "desc": "Dry alien branches. Fuel for a fire, material for a shelter. Gather more at the grove or the debris field."
+    },
+    "tree_pod": {
+      "label": "pale tree pods",
+      "mesh": "food_pears_asian_01",
+      "carry": true,
+      "uses": 1,
+      "effects": {
+        "hunger": -22,
+        "thirst": -8
+      },
+      "raw_sick_chance": 0.25,
+      "desc": "Fleshy pods from the tall alien trees. Probably edible; safer cooked at a fire."
+    },
+    "equipment_crate": {
+      "label": "equipment crate",
+      "mesh": "wooden_military_crate",
+      "carry": false,
+      "uses": 1,
+      "effects": {},
+      "contains": [
+        "axe",
+        "handsaw",
+        "shovel",
+        "cooking_pot",
+        "lantern"
+      ],
+      "desc": "Stencilled survey-equipment crate from the cargo hold. Sealed."
+    }
+  },
+  "projects": {
+    "camp": {
+      "label": "camp",
+      "needs": [],
+      "work": 4,
+      "desc": "Stone ring, log seats and a fire next to the wreck.",
+      "cost": {
+        "stone": 6,
+        "wood": 4
+      }
+    },
+    "distress_beacon": {
+      "label": "distress beacon",
+      "needs": [
+        "radio",
+        "toolbox",
+        "generator",
+        "fuel_can"
+      ],
+      "work": 8,
+      "desc": "Raise a mast by the generator, repair the transceiver and broadcast a distress call.",
+      "cost": {
+        "wood": 4,
+        "scrap": 4
+      }
+    },
+    "water_still": {
+      "label": "water purifier",
+      "needs": [
+        "water_can"
+      ],
+      "work": 4,
+      "desc": "Hearth, tripod and pot that boil lake water clean.",
+      "cost": {
+        "stone": 4,
+        "wood": 2,
+        "scrap": 2
+      }
+    },
+    "shelter": {
+      "label": "shelter",
+      "needs": [],
+      "work": 8,
+      "desc": "A lean-to of hull panels and branches. Resting inside recovers faster and nights are less miserable.",
+      "tools": [
+        "axe",
+        "hammer"
+      ],
+      "cost": {
+        "wood": 10,
+        "scrap": 6,
+        "fiber": 2
+      }
+    },
+    "food_plot": {
+      "label": "food plot",
+      "needs": [
+        "tree_pod"
+      ],
+      "work": 5,
+      "desc": "Plant tree pods in dug, watered soil; it yields fresh pods every 12 hours.",
+      "tools": [
+        "shovel"
+      ],
+      "cost": {
+        "wood": 4,
+        "fiber": 3
+      }
+    }
+  },
+  "places": {
+    "wreck_front": {
+      "label": "cockpit section of the wreck (comms console by the open side hatch)",
+      "local": [
+        8,
+        -7.5
+      ]
+    },
+    "wreck_rear": {
+      "label": "rear hull and cargo hold",
+      "local": [
+        -6,
+        -8
+      ]
+    },
+    "debris_field": {
+      "label": "debris trail behind the ship",
+      "local": [
+        -35,
+        -2
+      ]
+    },
+    "lake_shore": {
+      "label": "lake shore",
+      "world_m": [
+        -150,
+        140
+      ]
+    },
+    "grove": {
+      "label": "grove of tall alien trees across the lake",
+      "world_m": [
+        260,
+        280
+      ]
+    },
+    "cliffs": {
+      "label": "foot of the northern cliffs",
+      "world_m": [
+        560,
+        40
+      ]
+    }
+  },
+  "resources": {
+    "wood": "timber",
+    "stone": "stones",
+    "scrap": "hull scrap",
+    "fiber": "plant fibre"
+  },
+  "nodes": {
+    "tree": {
+      "label": "alien tree",
+      "gives": "wood",
+      "amount": 8,
+      "per": 2,
+      "secs": 8,
+      "verb": "chops at",
+      "tool": "axe",
+      "gone": "comes crashing down"
+    },
+    "rock": {
+      "label": "boulder",
+      "gives": "stone",
+      "amount": 10,
+      "per": 2,
+      "secs": 7,
+      "verb": "breaks stones off",
+      "tool": "sledgehammer",
+      "gone": "is broken up"
+    },
+    "scrap": {
+      "label": "hull plate",
+      "gives": "scrap",
+      "amount": 4,
+      "per": 2,
+      "secs": 6,
+      "verb": "cuts scrap from",
+      "tool": "handsaw",
+      "gone": "is stripped bare"
+    },
+    "bush": {
+      "label": "pod bush",
+      "gives": "fiber",
+      "amount": 6,
+      "per": 1,
+      "secs": 6,
+      "verb": "picks at",
+      "tool": null,
+      "gone": "is stripped bare"
+    }
+  }
+}

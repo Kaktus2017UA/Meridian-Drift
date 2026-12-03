@@ -1,0 +1,9 @@
+# AI harness, control room and broadcast viewer (Python 3.12, Windows)
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+httpx==0.29.0
+python-multipart==0.0.34
+pillow==13.0.0
+# Optional: Mission Control voice (speech-to-text for the microphone button, text-to-speech for the survivors)
+faster-whisper==1.2.1
+pyttsx3==2.99

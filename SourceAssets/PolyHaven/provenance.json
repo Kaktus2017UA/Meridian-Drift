@@ -1,0 +1,416 @@
+{
+  "namaqualand_boulder_02": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_boulder_02"
+  },
+  "namaqualand_boulder_03": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_boulder_03"
+  },
+  "namaqualand_boulder_04": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_boulder_04"
+  },
+  "namaqualand_boulder_05": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_boulder_05"
+  },
+  "namaqualand_boulder_06": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_boulder_06"
+  },
+  "namaqualand_cliff_01": {
+    "type": "model",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_cliff_01"
+  },
+  "namaqualand_cliff_02": {
+    "type": "model",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_cliff_02"
+  },
+  "namaqualand_rocks_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_rocks_01"
+  },
+  "namaqualand_stones_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/namaqualand_stones_01"
+  },
+  "coastal_cliff_02": {
+    "type": "model",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/coastal_cliff_02"
+  },
+  "coastal_cliff_04": {
+    "type": "model",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/coastal_cliff_04"
+  },
+  "rock_face_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rock_face_01"
+  },
+  "rock_face_02": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rock_face_02"
+  },
+  "coast_rocks_05": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/coast_rocks_05"
+  },
+  "sand_rocks_small_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/sand_rocks_small_01"
+  },
+  "quiver_tree_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/quiver_tree_01"
+  },
+  "quiver_tree_02": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/quiver_tree_02"
+  },
+  "othonna_cerarioides": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/othonna_cerarioides"
+  },
+  "cheiridopsis_succulent": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/cheiridopsis_succulent"
+  },
+  "crystalline_iceplant": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/crystalline_iceplant"
+  },
+  "didelta_spinosa": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/didelta_spinosa"
+  },
+  "leipoldtia_schultzei": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/leipoldtia_schultzei"
+  },
+  "wild_rooibos_bush": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wild_rooibos_bush"
+  },
+  "searsia_lucida": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/searsia_lucida"
+  },
+  "dead_quiver_trunk": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/dead_quiver_trunk"
+  },
+  "dry_quiver_leaf": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/dry_quiver_leaf"
+  },
+  "flower_heliophila": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/flower_heliophila"
+  },
+  "medical_box": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/medical_box"
+  },
+  "metal_jerrycan": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/metal_jerrycan"
+  },
+  "plastic_jerrycan": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/plastic_jerrycan"
+  },
+  "plastic_bottle_gallon": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/plastic_bottle_gallon"
+  },
+  "russian_food_cans_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/russian_food_cans_01"
+  },
+  "metal_toolbox": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/metal_toolbox"
+  },
+  "adjustable_wrench": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/adjustable_wrench"
+  },
+  "cross_pein_hammer": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/cross_pein_hammer"
+  },
+  "signal_flashlight": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/signal_flashlight"
+  },
+  "portable_generator": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/portable_generator"
+  },
+  "old_military_crate": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/old_military_crate"
+  },
+  "plastic_crate_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/plastic_crate_01"
+  },
+  "propane_tank": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/propane_tank"
+  },
+  "modular_electric_cables": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/modular_electric_cables"
+  },
+  "vintage_radio_transceiver": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/vintage_radio_transceiver"
+  },
+  "stone_fire_pit": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/stone_fire_pit"
+  },
+  "vintage_suitcase": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/vintage_suitcase"
+  },
+  "korean_fire_extinguisher_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/korean_fire_extinguisher_01"
+  },
+  "sledgehammer_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/sledgehammer_01"
+  },
+  "gravelly_sand": {
+    "type": "texture",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/gravelly_sand"
+  },
+  "cliff_side": {
+    "type": "texture",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/cliff_side"
+  },
+  "dry_riverbed_rock": {
+    "type": "texture",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/dry_riverbed_rock"
+  },
+  "coast_sand_05": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/coast_sand_05"
+  },
+  "damp_sand": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/damp_sand"
+  },
+  "aerial_rocks_02": {
+    "type": "texture",
+    "res": "4k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/aerial_rocks_02"
+  },
+  "dark_rock": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/dark_rock"
+  },
+  "bark_platanus": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/bark_platanus"
+  },
+  "metal_plate_02": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/metal_plate_02"
+  },
+  "rusty_painted_metal": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rusty_painted_metal"
+  },
+  "metal_grate_rusty": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/metal_grate_rusty"
+  },
+  "rust_coarse_01": {
+    "type": "texture",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rust_coarse_01"
+  },
+  "flood_lights": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/flood_lights"
+  },
+  "wooden_lantern_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wooden_lantern_01"
+  },
+  "power_box_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/power_box_01"
+  },
+  "wooden_axe_03": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wooden_axe_03"
+  },
+  "handsaw_wood": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/handsaw_wood"
+  },
+  "rusted_spade_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rusted_spade_01"
+  },
+  "pot_enamel_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/pot_enamel_01"
+  },
+  "long_life_food": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/long_life_food"
+  },
+  "dry_branches_medium_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/dry_branches_medium_01"
+  },
+  "wooden_military_crate": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wooden_military_crate"
+  },
+  "food_pears_asian_01": {
+    "type": "model",
+    "res": "2k",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/food_pears_asian_01"
+  }
+}

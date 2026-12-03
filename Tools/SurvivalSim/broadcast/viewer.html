@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Drift — Live</title>
+<meta name="description" content="Live: four AI crash survivors on an alien planet, and the Earth uplink they think is real.">
+<style>
+  :root {
+    --bg: #070b10; --panel: #0d141c; --line: #1b2733; --text: #dde6ee; --muted: #7d8c99;
+    --earth: #8fd3ff; --uplink: #ffd27f; --story: #b7c3cc; --live: #ff4d4d;
+    --mara: #ff9a9a; --jonah: #86d986; --lena: #c9a3f5; --viktor: #f5bc5f;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  .screen img:not([src]) { visibility: hidden; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; letter-spacing: .04em; font-weight: 650; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .pill b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .live .dot { background: var(--live); box-shadow: 0 0 8px var(--live); animation: pulse 1.6s infinite; }
+  .live { color: var(--text); }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .spacer { flex: 1; }
+  main { flex: 1; display: flex; flex-direction: column; min-height: 0; max-width: 1280px; width: 100%; margin: 0 auto; padding: 12px 16px 16px; gap: 12px; }
+  .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #000; border-radius: 10px;
+    overflow: hidden; border: 1px solid var(--line); align-self: center; }
+  .screen img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .screen .msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 20px; }
+  .chat { flex: 1; min-height: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    overflow-y: auto; padding: 10px 14px; }
+  .ln { padding: 3px 0; overflow-wrap: anywhere; }
+  .ln .t { color: var(--muted); font-size: 12px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .ln.global, .ln.director { color: var(--story); font-style: italic; }
+  .ln.death { color: #ff8080; font-weight: 600; }
+  .ln.uplink .tag { color: var(--uplink); }
+  .ln.earth .who, .ln.earth .tag { color: var(--earth); }
+  .who { font-weight: 650; }
+  .who.mara { color: var(--mara); } .who.jonah { color: var(--jonah); } .who.lena { color: var(--lena); } .who.viktor { color: var(--viktor); }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; border: 1px solid currentColor; opacity: .85; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 16px 12px; }
+  @media (max-width: 640px) { main { padding: 8px; } .screen { max-height: none; } h1 span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>MERIDIAN DRIFT <span>· AI survivors, live</span></h1>
+  <span class="pill" id="live"><span class="dot"></span><span id="liveTxt">connecting…</span></span>
+  <span class="spacer"></span>
+  <span class="pill">👁 <b id="viewers">–</b> watching</span>
+  <span class="pill">🕓 <b id="clock">–</b></span>
+  <span class="pill" id="rescueP" hidden>🚀 rescue in <b id="rescue">–</b></span>
+</header>
+<main>
+  <div class="screen"><img id="frame" alt="Live view of the simulation"><div class="msg" id="screenMsg">Waiting for the feed…</div></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+</main>
+<footer>Four AI-driven crash survivors believe they are stranded on an alien world and talking to Earth Mission Control. This page is view-only.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const chat = $('chat'), img = $('frame');
+const NAMES = {mara: 'Mara', jonah: 'Jonah', lena: 'Lena', viktor: 'Viktor'};
+let lastUrl = null, ws = null, retry = 1000, pinned = true;
+
+chat.addEventListener('scroll', () => { pinned = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 40; });
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
+
+function render(l) {
+  const d = document.createElement('div');
+  let cls = l.kind, body = esc(l.text);
+  // 'Name (to X): "text"'  ->  coloured name + quote
+  const m = l.text.match(/^(.+?)(?: \((?:to [^)]+|Earth)\))?(?: -> Earth)?: "([\s\S]*)"$/);
+  if (m) {
+    const isEarth = l.who === 'player';
+    if (isEarth) cls += ' earth';
+    const whoCls = isEarth ? '' : (l.who || '');
+    const tag = isEarth ? '<span class="tag">UPLINK FROM EARTH</span>' : (l.kind === 'uplink' ? '<span class="tag">TO EARTH</span>' : '');
+    body = `${tag}<span class="who ${whoCls}">${esc(m[1].replace(/ -> Earth$/, ''))}</span>: ${esc(m[2])}`;
+  }
+  const t = (l.t || '').split(', ').slice(-1)[0].replace(/ \(.*\)/, '');
+  d.className = 'ln ' + cls;
+  d.innerHTML = (t ? `<span class="t">${esc(t)}</span>` : '') + body;
+  return d;
+}
+function add(lines, replace) {
+  if (replace) chat.innerHTML = '';
+  for (const l of lines) chat.appendChild(render(l));
+  while (chat.children.length > 300) chat.removeChild(chat.firstChild);
+  if (pinned) chat.scrollTop = chat.scrollHeight;
+}
+function setLive(on, text) { $('live').classList.toggle('live', on); $('liveTxt').textContent = text; }
+
+function connect() {
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/live');
+  ws.binaryType = 'blob';
+  ws.onopen = () => { retry = 1000; setLive(false, 'connected'); };
+  ws.onmessage = ev => {
+    if (typeof ev.data !== 'string') {
+      const url = URL.createObjectURL(ev.data);
+      img.onload = () => { if (lastUrl) URL.revokeObjectURL(lastUrl); lastUrl = url; };
+      img.src = url; $('screenMsg').hidden = true; setLive(true, 'LIVE');
+      return;
+    }
+    const m = JSON.parse(ev.data);
+    if (m.type === 'history') { add(m.lines, true); if (m.clock) $('clock').textContent = m.clock; }
+    else if (m.type === 'line') add([m.line]);
+    else if (m.type === 'viewers') $('viewers').textContent = m.count;
+    else if (m.type === 'clock') {
+      $('clock').textContent = m.clock || '–';
+      $('rescueP').hidden = m.rescue_h == null;
+      if (m.rescue_h != null) $('rescue').textContent = Math.round(m.rescue_h) + ' h';
+    }
+    else if (m.type === 'status' && m.status !== 'live') {
+      $('screenMsg').hidden = false; setLive(false, 'off air');
+      $('screenMsg').textContent = m.status === 'offline' ? 'The simulation is off air right now. Stay on this page — it reconnects by itself.' : 'The feed is paused.';
+    }
+    else if (m.type === 'full') { $('screenMsg').hidden = false; $('screenMsg').textContent = 'Too many viewers right now — try again in a few minutes.'; }
+  };
+  ws.onclose = () => { setLive(false, 'reconnecting…'); setTimeout(connect, retry); retry = Math.min(retry * 2, 15000); };
+}
+setInterval(() => { if (ws && ws.readyState === 1) ws.send('ping'); }, 25000);
+connect();
+</script>
+</body>
+</html>

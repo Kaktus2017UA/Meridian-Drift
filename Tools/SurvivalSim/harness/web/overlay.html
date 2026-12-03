@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian Drift — overlay</title>
+<style>
+/* Transparent stream overlay (OBS browser source, 1920x1080). Shows recent dialogue and the survivors' state. */
+html,body{margin:0;background:transparent;color:#fff;font:600 26px/1.35 system-ui,Segoe UI,sans-serif;overflow:hidden}
+#subs{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);width:min(1400px,90vw);display:flex;flex-direction:column;gap:8px;align-items:center}
+.line{background:rgba(5,10,15,.62);padding:8px 18px;border-radius:8px;text-shadow:0 2px 4px #000;transition:opacity 1s}
+.line .who{margin-right:10px}.line.uplink{border-left:4px solid #ffd27f}.line.director{font-style:italic;color:#ecdcae;font-weight:500}
+#hud{position:fixed;top:24px;left:24px;font-size:18px;background:rgba(5,10,15,.55);padding:10px 14px;border-radius:8px;text-shadow:0 1px 3px #000}
+#hud .s{display:flex;gap:10px;align-items:center;margin:3px 0}#hud .dot{width:10px;height:10px;border-radius:50%}
+#hud .clock{color:#5fd1c6;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="subs"></div>
+<script>
+const colors = {mara:'#f08a8a', jonah:'#7dd27a', lena:'#c59af0', viktor:'#f0b35a', player:'#8fd3ff'};
+let seen = new Set();
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function show(e){
+  const d = document.createElement('div'); d.className = 'line ' + e.kind;
+  if (e.kind === 'speech' || e.kind === 'radio' || e.kind === 'uplink') {
+    const i = e.text.indexOf(':'); d.innerHTML = `<span class="who" style="color:${colors[e.who]||'#fff'}">${esc(e.text.slice(0,i))}</span>${esc(e.text.slice(i+1))}`;
+  } else d.textContent = e.text;
+  const subs = document.getElementById('subs'); subs.appendChild(d);
+  while (subs.children.length > 3) subs.removeChild(subs.firstChild);
+  setTimeout(()=>{d.style.opacity=0; setTimeout(()=>d.remove(),1000)}, 14000);
+}
+const es = new EventSource('/api/stream');
+es.onmessage = m => {
+  const d = JSON.parse(m.data);
+  if (d.kind === 'event' && ['speech','radio','uplink','director','global','death'].includes(d.data.kind)) show(d.data);
+  if (d.kind === 'state') {
+    const st = d.data;
+    document.getElementById('hud').innerHTML = `<div class="clock">${st.clock} · ${st.weather}</div>` +
+      st.survivors.filter(s=>!s.is_player).map(s=>`<div class="s"><span class="dot" style="background:${colors[s.id]}"></span>${s.name.split(' ')[0]} · ${s.alive ? s.activity : 'dead'}</div>`).join('');
+  }
+};
+</script>
+</body>
+</html>

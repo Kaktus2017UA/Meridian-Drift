@@ -1,0 +1,3 @@
+2k_moon.jpg, 2k_mercury.jpg — Solar System Scope (INOVE), https://www.solarsystemscope.com/textures/
+License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Based on NASA imagery.
+Used (recoloured) as textures for the two fictional moons of the AlienPlanet level.

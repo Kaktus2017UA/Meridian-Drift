@@ -1,0 +1,39 @@
+# ---- Unreal Engine build output and caches
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+.vs/
+.vsconfig
+
+# ---- Unreal content (≈3 GB). Published as a zip on the GitHub Releases page instead.
+#      Only the editor startup script is kept in git.
+/Content/*
+!/Content/Python/
+/Content/Python/__pycache__/
+
+# ---- Large or re-downloadable source art (Poly Haven / generated meshes); see SourceAssets/PolyHaven/provenance.json
+/SourceAssets/PolyHaven/models/
+/SourceAssets/PolyHaven/textures/
+/SourceAssets/SolarSystemScope/*.jpg
+/Tools/AlienPlanet/Generated/
+
+# ---- Python / Node environments (recreate with pip / npm, see README)
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+/Tools/SurvivalSim/codex_cli/package-lock.json
+
+# ---- Personal runtime data: stories, AI choice, Codex usage, logs, public tunnel links
+/Tools/SurvivalSim/saves/
+*.log
+/Tools/SurvivalSim/broadcast/public_url.txt
+/Tools/SurvivalSim/bin/
+
+# ---- Local tool config / personal helper scripts
+/.mcp.json
+/.claude/
+/Tools/AlienPlanet/last_shot.sh
+/Tools/SurvivalSim/catalog.before_kit.json

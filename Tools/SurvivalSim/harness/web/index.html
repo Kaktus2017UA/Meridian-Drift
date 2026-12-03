@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control — Meridian Drift</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#263040;--text:#d8e1ea;--dim:#8494a7;--accent:#5fd1c6;--warn:#f0b35a;--bad:#e5676d;--ok:#7dd27a;--radio:#8fd3ff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0f151d}
+header h1{font-size:16px;margin:0;letter-spacing:.04em}header .clock{color:var(--accent);font-weight:600}
+.pill{padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);font-size:12px}
+.pill.on{color:var(--ok);border-color:#2f5a35}.pill.off{color:var(--bad);border-color:#5a2f33}
+main{display:grid;grid-template-columns:330px 1fr 340px;gap:12px;padding:12px;height:calc(100% - 50px)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;min-height:0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:0 0 10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline}.card .name{font-weight:600}
+.card .role{color:var(--dim);font-size:12px}.card .act{color:var(--accent);font-size:12px;margin:4px 0}
+.bars{display:grid;grid-template-columns:62px 1fr;gap:3px 8px;font-size:11px;color:var(--dim);margin:6px 0}
+.bar{height:7px;background:#0b0f14;border-radius:4px;overflow:hidden;align-self:center}.bar>i{display:block;height:100%}
+.thought{font-style:italic;color:#b9a6e0;font-size:12px;margin-top:4px}.carry{font-size:12px;color:var(--dim)}
+.thinking{color:var(--warn);font-size:11px}
+#feed{display:flex;flex-direction:column;gap:6px}
+.ev{padding:6px 10px;border-radius:6px;background:#111720;border-left:3px solid var(--line)}
+.ev .t{color:var(--dim);font-size:11px;margin-right:8px}.ev.speech{border-color:var(--accent)}.ev.radio{border-color:var(--radio)}
+.ev.director{border-color:var(--warn);color:#ecdcae;font-style:italic}.ev.global{border-color:var(--ok)}.ev.death{border-color:var(--bad);color:var(--bad)}
+.ev.system{opacity:.5}.ev.uplink{border-color:#ffd27f;background:#1d1a10}
+.call{border:1px solid #4a3f22;background:#1a170e;border-radius:8px;padding:8px;margin-bottom:8px;font-size:13px}
+.call.answered{opacity:.45;border-color:var(--line);background:transparent}.call .who{color:#ffd27f;font-weight:600}
+.cams button{font-size:12px;padding:5px 8px}.cams button.active{border-color:var(--accent);color:var(--accent)}
+.eta{color:#ffd27f;font-weight:600}.mini{font-size:11px;padding:3px 7px;margin-top:6px}
+.center{display:flex;flex-direction:column;gap:10px}
+#feedwrap{flex:1;overflow:auto;min-height:0}
+.composer{display:flex;gap:8px;align-items:center}
+input[type=text],textarea,select{background:#0b0f14;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+input[type=text]{flex:1}textarea{width:100%;min-height:70px;resize:vertical}
+button{background:#1d2a36;color:var(--text);border:1px solid #2e4152;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}button.primary{background:#164a46;border-color:#227068}
+button.rec{background:#5a1f25;border-color:#a33}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.presets button{font-size:12px;padding:5px 8px}
+.small{font-size:12px;color:var(--dim)}label{font-size:12px;color:var(--dim)}
+.proj{font-size:12px;margin:4px 0}.proj b{color:var(--text)}
+</style>
+</head>
+<body>
+<header>
+  <h1>EARTH MISSION CONTROL · QLink uplink to MERIDIAN DRIFT</h1>
+  <span class="clock" id="clock">—</span><span class="small" id="weather"></span><span class="eta" id="eta"></span>
+  <span style="flex:1"></span>
+  <span class="pill" id="bridge">bridge</span><span class="pill" id="llm">model</span>
+</header>
+<main>
+  <section id="crew"><h2>Survivors</h2><div id="cards"></div>
+    <label><input type="checkbox" id="showThoughts" checked> show private thoughts</label>
+  </section>
+  <section class="center">
+    <h2>Planet-side feed</h2>
+    <div id="feedwrap"><div id="feed"></div></div>
+    <div class="composer">
+      <select id="mode" style="display:none"><option value="radio">radio</option></select>
+      <input type="text" id="msg" placeholder="Transmit to the survivors as Mission Control…  (Enter to send; name someone to address them)">
+      <button id="mic" title="Hold to talk">🎙 hold</button>
+      <button class="primary" id="send">Send</button>
+    </div>
+    <div class="small" id="micstate"></div>
+  </section>
+  <section>
+    <h2>Incoming uplink calls <button class="mini" style="float:right" onclick="post('/api/calls/dismiss', {})">Dismiss all</button></h2><div id="calls"><div class="small">No calls yet.</div></div>
+    <h2 style="margin-top:14px">Rescue</h2>
+    <div class="row"><input type="text" id="etaH" value="72" style="width:70px;flex:none"> <span class="small" style="align-self:center">hours</span>
+      <button id="setEta">Set</button><button class="primary" id="announceEta">Set &amp; announce</button></div>
+    <h2 style="margin-top:14px">Cameras</h2>
+    <div class="row cams" id="cams"></div>
+    <h2 style="margin-top:14px">Director</h2>
+    <textarea id="scenario" placeholder="Describe something that happens… e.g. 'a sandstorm rolls in from the cliffs' or 'Viktor finds a locked case with strange markings'"></textarea>
+    <div class="row"><button class="primary" id="runScenario">Make it happen</button></div>
+    <div class="row presets" id="presets"></div>
+    <h2 style="margin-top:14px">Drop an item</h2>
+    <div class="row"><select id="spawnType"></select><select id="spawnNear"></select><button id="spawnBtn">Spawn</button></div>
+    <h2 style="margin-top:14px">Projects</h2><div id="projects"></div>
+    <h2 style="margin-top:14px">AI</h2>
+    <label>Who thinks for the survivors
+      <select id="aiProvider" style="width:100%"><option value="codex">Codex (ChatGPT plan)</option><option value="local">Local model (Ollama)</option><option value="scripts">No AI (scripts only)</option></select></label>
+    <div id="aiCodex"><label>Codex model <select id="aiCodexModel" style="width:100%"></select></label>
+      <label>Thinking effort <select id="aiEffort" style="width:100%"></select></label>
+      <label>If Codex is unavailable <select id="aiFallback" style="width:100%"><option value="local">use the local model</option><option value="scripts">scripts only</option></select></label></div>
+    <label id="aiLocalRow">Local model <select id="aiLocal" style="width:100%"></select></label>
+    <div class="row"><button id="aiApply">Apply</button></div>
+    <div class="small" id="aiState"></div>
+    <h2 style="margin-top:14px">Simulation</h2>
+    <div class="row"><button id="pause">Pause</button><button id="tts">Voices: on</button><button id="save">Save</button></div>
+    <div class="row">Skip to: <button class="mini" onclick="post('/api/control', {skip_to_hour: 18})">dusk</button><button class="mini" onclick="post('/api/control', {skip_to_hour: 21})">night</button><button class="mini" onclick="post('/api/control', {skip_to_hour: 6.5})">morning</button></div>
+    <label>Speed (sim minutes per second): <span id="spv">1</span></label>
+    <input type="range" id="speed" min="0.25" max="6" step="0.25" value="1" style="width:100%">
+    <div class="small" id="llmstats"></div>
+    <div class="small" style="margin-top:10px">Stream overlay for OBS: <code>/overlay</code></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let S = null, thinking = {}, lastEventKey = '';
+const colors = {mara:'#f08a8a', jonah:'#7dd27a', lena:'#c59af0', viktor:'#f0b35a', player:'#8fd3ff'};
+const PRESETS = ['a dust storm rolls in from the cliffs', 'night gets bitterly cold', 'a supply pod from the ship\'s orbit drops near the lake',
+  'strange animal tracks appear around the wreck', 'the generator coughs and catches fire', 'someone finds a hidden compartment in the cargo hold',
+  'a faint voice answers on the radio static', 'the lake water starts glowing at the edges'];
+PRESETS.forEach(p => { const b = document.createElement('button'); b.textContent = p; b.onclick = () => post('/api/scenario', {text: p}); $('presets').appendChild(b); });
+
+async function post(url, body) { return fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); }
+function bar(v, inverse) { const val = Math.max(0, Math.min(100, v)); const good = inverse ? val : 100 - val;
+  const c = good > 60 ? 'var(--ok)' : good > 30 ? 'var(--warn)' : 'var(--bad)'; return `<div class="bar"><i style="width:${val}%;background:${c}"></i></div>`; }
+function esc(s) { return (s || '').replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])); }
+
+function render(st) {
+  S = st; $('clock').textContent = st.clock; $('weather').textContent = st.weather + (st.paused ? ' · PAUSED' : '');
+  const br = st.bridge || {}; $('bridge').className = 'pill ' + (br.connected && br.pie ? 'on' : 'off');
+  $('bridge').textContent = br.connected ? (br.pie ? 'unreal: playing' : 'unreal: editor (press Play)') : 'unreal: not connected';
+  const l = st.llm || {}; $('llm').className = 'pill ' + (l.errors > l.requests / 2 && l.requests ? 'off' : 'on');
+  $('llm').textContent = `model ${l.busy ? 'busy' : 'idle'} · q${l.queue ?? 0}`;
+  if (l.model && AI) $('aiState').textContent = 'in use: ' + l.model + (l.codex ? ' · ' + l.codex : '');
+  $('llmstats').textContent = `LLM: ${l.requests || 0} calls, ${l.errors || 0} errors, last ${l.last_latency_s || 0}s, ${l.tokens_per_s || 0} tok/s`;
+  const showT = $('showThoughts').checked;
+  $('cards').innerHTML = st.survivors.map(s => {
+    const m = (st.minds || {})[s.id] || {}; const items = (s.carrying || []).map(i => i.replace(/_\d+$/, '').replace(/_/g, ' ')).join(', ');
+    return `<div class="card" style="border-color:${colors[s.id] || 'var(--line)'}55">
+      <div class="top"><span class="name" style="color:${colors[s.id] || 'inherit'}">${esc(s.name)}${s.is_player ? ' (you)' : ''}</span><span class="role">${esc(s.role)}</span></div>
+      <div class="act">${s.alive ? esc(s.activity) : 'DEAD'} ${m.thinking ? '<span class="thinking">· thinking…</span>' : ''}</div>
+      ${s.is_player ? '' : `<div class="bars"><span>health</span>${bar(s.health, true)}<span>thirst</span>${bar(s.thirst)}<span>hunger</span>${bar(s.hunger)}<span>fatigue</span>${bar(s.fatigue)}<span>morale</span>${bar(s.morale, true)}</div>`}
+      ${s.injury ? `<div class="carry">injury: ${esc(s.injury)}</div>` : ''}
+      <div class="carry">carrying: ${items || '—'}</div>
+      ${showT && m.thought ? `<div class="thought">“${esc(m.thought)}”</div>` : ''}
+      ${s.is_player ? '' : `<button class="mini" onclick="view({mode:'follow',target:'${s.id}'})">🎥 follow cam</button>`}
+    </div>`; }).join('');
+  $('projects').innerHTML = Object.entries(st.projects).map(([k, p]) => `<div class="proj"><b>${k.replace(/_/g, ' ')}</b>: ${p.done ? '✅ done' : p.progress + '/' + p.work}</div>`).join('');
+  if (!$('spawnType').options.length && st.catalog_items) {
+    st.catalog_items.forEach(t => $('spawnType').add(new Option(t.replace(/_/g, ' '), t)));
+    [...st.places, ...st.survivors.map(s => s.name)].forEach(p => $('spawnNear').add(new Option('near ' + p.replace(/_/g, ' '), p)));
+  }
+  renderCalls(st.calls || []);
+  const eh = st.rescue_eta_h; $('eta').textContent = eh == null ? 'rescue: not scheduled' : (eh <= 0 ? 'RESCUE LANDED' : `rescue ETA ${eh.toFixed(1)} h` + (st.rescue_told ? '' : ' (not told yet)'));
+  if (!$('cams').children.length) buildCams(st);
+  const evs = st.events || []; const key = evs.length ? evs[evs.length - 1].t + evs[evs.length - 1].text : '';
+  if (key !== lastEventKey) { lastEventKey = key; drawFeed(evs); }
+}
+function view(v) { post('/api/view', v); document.querySelectorAll('#cams button').forEach(b => b.classList.toggle('active', b.dataset.v === JSON.stringify(v))); }
+function buildCams(st) {
+  const list = [['🛸 Free drone (WASD, mouse, E/Q)', {mode: 'free'}], ['🎬 Director (auto)', {mode: 'auto'}],
+    ['Overview', {mode: 'cam', cam: 'overview'}], ['Cockpit', {mode: 'cam', cam: 'wreck'}], ['Lake', {mode: 'cam', cam: 'lake'}], ['Cargo hold', {mode: 'cam', cam: 'cargo'}]];
+  st.survivors.filter(s => !s.is_player).forEach(s => list.push(['Follow ' + s.name.split(' ')[0], {mode: 'follow', target: s.id}]));
+  list.forEach(([label, v]) => { const b = document.createElement('button'); b.textContent = label; b.dataset.v = JSON.stringify(v); b.onclick = () => view(v); $('cams').appendChild(b); });
+}
+function renderCalls(calls) {
+  if (!calls.length) return;
+  $('calls').innerHTML = calls.slice().reverse().slice(0, 8).map(c => `<div class="call ${c.answered ? 'answered' : ''}">
+    <span class="who">${esc(c.name)}</span> <span class="small">${esc(c.t.split(', ').slice(-1)[0])}</span><div>${esc(c.text)}</div>
+    ${c.answered ? '' : `<button class="mini" onclick="replyTo('${esc(c.name.split(' ')[0])}')">Reply</button> <button class="mini" onclick="view({mode:'follow',target:'${c.who}'})">🎥 look</button>`}</div>`).join('');
+}
+function replyTo(name) { $('msg').value = name + ', '; $('msg').focus(); }
+function drawFeed(evs) {
+  const wrap = $('feedwrap'); const atBottom = wrap.scrollHeight - wrap.scrollTop - wrap.clientHeight < 60;
+  $('feed').innerHTML = evs.map(e => `<div class="ev ${e.kind}"><span class="t">${esc(e.t.split(', ').slice(-1)[0])}</span>${esc(e.text)}</div>`).join('');
+  if (atBottom) wrap.scrollTop = wrap.scrollHeight;
+}
+fetch('/api/state').then(r => r.json()).then(st => { render(st); $('feed').lastChild?.scrollIntoView(); $('tts').textContent = 'Voices: ' + (st.tts ? 'on' : 'off'); });
+const es = new EventSource('/api/stream');
+es.onmessage = m => { const d = JSON.parse(m.data); if (d.kind === 'state') render(Object.assign({}, S || {}, d.data)); };
+
+function send() { const t = $('msg').value.trim(); if (!t) return; post('/api/chat', {text: t, mode: $('mode').value}); $('msg').value = ''; }
+$('send').onclick = send; $('msg').onkeydown = e => { if (e.key === 'Enter') send(); };
+$('runScenario').onclick = () => { const t = $('scenario').value.trim(); if (t) { post('/api/scenario', {text: t}); $('scenario').value = ''; } };
+$('spawnBtn').onclick = () => post('/api/spawn', {type: $('spawnType').value, near: $('spawnNear').value.toLowerCase()});
+let paused = false; $('pause').onclick = () => { paused = !paused; post('/api/control', {paused}); $('pause').textContent = paused ? 'Resume' : 'Pause'; };
+let tts = true; $('tts').onclick = () => { tts = !tts; post('/api/control', {tts}); $('tts').textContent = 'Voices: ' + (tts ? 'on' : 'off'); };
+$('setEta').onclick = () => post('/api/rescue', {hours: +$('etaH').value, announce: false});
+$('announceEta').onclick = () => post('/api/rescue', {hours: +$('etaH').value, announce: true});
+let AI = null;
+function aiEfforts(keep) {
+  const m = AI.codex_models.find(x => x.name === $('aiCodexModel').value) || {efforts: []};
+  $('aiEffort').innerHTML = ''; m.efforts.forEach(e => $('aiEffort').add(new Option(e, e)));
+  if (m.efforts.includes(keep)) $('aiEffort').value = keep;
+}
+function aiShow() {
+  const p = $('aiProvider').value;
+  $('aiCodex').style.display = p === 'codex' ? '' : 'none';
+  $('aiLocalRow').style.display = p === 'local' || (p === 'codex' && $('aiFallback').value === 'local') ? '' : 'none';
+}
+function aiFill(r) {
+  AI = r; const s = r.settings;
+  $('aiProvider').value = s.provider; $('aiFallback').value = s.fallback;
+  $('aiProvider').options[0].disabled = !r.codex_installed;
+  $('aiCodexModel').innerHTML = ''; r.codex_models.forEach(m => $('aiCodexModel').add(new Option(m.name, m.name)));
+  $('aiCodexModel').value = s.codex_model; aiEfforts(s.effort);
+  $('aiLocal').innerHTML = ''; r.local_models.forEach(m => $('aiLocal').add(new Option(`${m.name}  (${m.params || '?'}, ${m.size_gb} GB)`, m.name)));
+  if (!r.local_models.some(m => m.name === s.local_model)) $('aiLocal').add(new Option(s.local_model + ' (Ollama not running)', s.local_model));
+  $('aiLocal').value = s.local_model;
+  $('aiState').textContent = 'in use: ' + r.in_use + ' · ' + r.codex_status; aiShow();
+}
+fetch('/api/ai').then(r => r.json()).then(aiFill).catch(() => {});
+$('aiProvider').onchange = $('aiFallback').onchange = aiShow;
+$('aiCodexModel').onchange = () => aiEfforts($('aiEffort').value);
+$('aiApply').onclick = async () => {
+  $('aiState').textContent = 'applying…';
+  const r = await post('/api/ai', {provider: $('aiProvider').value, codex_model: $('aiCodexModel').value, effort: $('aiEffort').value,
+    local_model: $('aiLocal').value, fallback: $('aiFallback').value}).then(r => r.json());
+  if (r.ok) aiFill(r); else $('aiState').textContent = 'not changed: ' + r.error;
+};
+$('save').onclick = () => post('/api/control', {save: true, name: 'manual'});
+$('speed').oninput = e => { $('spv').textContent = e.target.value; post('/api/control', {speed: +e.target.value}); };
+$('showThoughts').onchange = () => S && render(S);
+
+// push-to-talk: record in the browser, transcribe locally with Whisper, then send as speech
+let rec = null, chunks = [];
+async function startRec() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    rec = new MediaRecorder(stream, {mimeType: 'audio/webm'}); chunks = [];
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop()); $('micstate').textContent = 'transcribing…';
+      const fd = new FormData(); fd.append('audio', new Blob(chunks, {type: 'audio/webm'}), 'speech.webm');
+      const r = await fetch('/api/stt', {method: 'POST', body: fd}).then(r => r.json()).catch(() => ({text: ''}));
+      $('micstate').textContent = r.text ? 'heard: “' + r.text + '”' : 'nothing recognised';
+      if (r.text) post('/api/chat', {text: r.text, mode: $('mode').value});
+    };
+    rec.start(); $('mic').classList.add('rec'); $('micstate').textContent = 'recording… release to send';
+  } catch (e) { $('micstate').textContent = 'microphone unavailable: ' + e.message; }
+}
+function stopRec() { if (rec && rec.state === 'recording') { rec.stop(); $('mic').classList.remove('rec'); } }
+$('mic').onmousedown = startRec; $('mic').onmouseup = stopRec; $('mic').onmouseleave = stopRec;
+</script>
+</body>
+</html>

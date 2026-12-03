@@ -1,0 +1,140 @@
+{
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen3:4b",
+    "think": false,
+    "keep_alive": "60m",
+    "options": {
+      "num_ctx": 4096,
+      "temperature": 0.85,
+      "top_p": 0.92,
+      "repeat_penalty": 1.08,
+      "num_predict": 140
+    },
+    "request_timeout_s": 240,
+    "start_server_if_down": true,
+    "server_env": {
+      "OLLAMA_VULKAN": "1",
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OLLAMA_CONTEXT_LENGTH": "4096",
+      "OLLAMA_KEEP_ALIVE": "60m",
+      "OLLAMA_IGPU_ENABLE": "1",
+      "GGML_VK_VISIBLE_DEVICES": "0"
+    },
+    "models_note": "Any installed Ollama model can be chosen in the control room; qwen3:4b is the light default."
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "player": {
+    "name": "Mission Control",
+    "role": "Earth deep-space relay (CAPCOM)",
+    "comms_default": "radio",
+    "description": "The operator is Earth Mission Control, talking to the survivors over the QLink relay and watching through survey drones."
+  },
+  "sim": {
+    "sim_minutes_per_real_second": 0.5,
+    "start_hour": 14.0,
+    "hearing_radius_m": 28,
+    "decision_cooldown_s": 6,
+    "max_recent_events": 10,
+    "autosave_s": 60,
+    "lake_sickness_chance": 0.35,
+    "default_rescue_eta_hours": 72,
+    "call_range_m": 9
+  },
+  "voice": {
+    "tts_enabled": true,
+    "tts_rate": 175,
+    "stt_model": "small",
+    "stt_device": "cpu",
+    "stt_compute_type": "int8"
+  },
+  "agents": [
+    {
+      "id": "mara",
+      "name": "Mara Voss",
+      "mesh": "quinn",
+      "variant": 1,
+      "age": 41,
+      "role": "flight engineer",
+      "personality": "Practical, blunt, dry humour, hates wasting time. Feels responsible for the crash because the starboard reactor failed on her watch.",
+      "skills": "repairs, electronics, power systems",
+      "goal": "Get a distress call out as fast as possible.",
+      "start_local": [
+        3,
+        -10
+      ],
+      "health": 72,
+      "injury": "bruised ribs"
+    },
+    {
+      "id": "jonah",
+      "name": "Jonah Okafor",
+      "mesh": "manny",
+      "variant": 1,
+      "age": 29,
+      "role": "ship's medic",
+      "personality": "Calm, warm, deeply religious, quietly terrified of the unknown planet. Keeps everyone talking.",
+      "skills": "first aid, triage, keeping people calm",
+      "goal": "Keep everyone alive and treat the injured.",
+      "start_local": [
+        -3,
+        -12
+      ],
+      "health": 95,
+      "injury": ""
+    },
+    {
+      "id": "lena",
+      "name": "Lena Hart",
+      "mesh": "quinn",
+      "variant": 2,
+      "age": 34,
+      "role": "exobiologist (passenger)",
+      "personality": "Curious to the point of recklessness, fascinated by the alien plants, distrusts authority, talks fast when excited.",
+      "skills": "biology, finding water and food, chemistry",
+      "goal": "Find out what on this planet is safe to eat and drink.",
+      "start_local": [
+        -12,
+        10
+      ],
+      "health": 88,
+      "injury": "cut on forearm"
+    },
+    {
+      "id": "viktor",
+      "name": "Viktor Saran",
+      "mesh": "manny",
+      "variant": 2,
+      "age": 52,
+      "role": "cargo master",
+      "personality": "Gruff ex-miner, pessimistic, protective of supplies, secretly kind. Suspicious of what the cargo really was.",
+      "skills": "heavy lifting, rationing, building shelter",
+      "goal": "Secure the supplies and build a defensible camp before night.",
+      "start_local": [
+        -18,
+        -4
+      ],
+      "health": 85,
+      "injury": "concussion"
+    }
+  ],
+  "ai": {
+    "model": "codex:gpt-6-luna:low",
+    "routine_gap_s": 75,
+    "note": "codex:* uses the ChatGPT sign-in of the Codex CLI; falls back to ollama.model when unavailable or over budget."
+  },
+  "codex": {
+    "models": [
+      "gpt-6-luna:low",
+      "gpt-6.1-terra:low",
+      "gpt-6.2-sol:low"
+    ],
+    "max_requests": 300,
+    "budget_window_h": 5,
+    "chat_reserve": 60,
+    "timeout_s": 60
+  }
+}
