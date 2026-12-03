@@ -161,6 +161,16 @@ More detail on the simulation, the control room and the broadcast: [Tools/Surviv
 - The stream is 6 fps, about 1.5 Mbit/s of upload per viewer, capped at 60 viewers.
 - There are no setup or story-selection screens yet.
 
+## Team
+
+**Yaroslav Klochnyk** and **Claude** 😉
+
+## License
+
+The code and project files in this repository are released under the [MIT License](LICENSE).
+Third-party art in the release zips keeps its own licence (see Credits below), and Epic Games' template content is
+covered by the Unreal Engine EULA.
+
 ## Credits
 
 - 3D scans, props and textures: [Poly Haven](https://polyhaven.com) (CC0). Full list with links:
