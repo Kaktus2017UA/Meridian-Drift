@@ -30,7 +30,9 @@ limitations:
   short-term window (the last 10 perceived events and the last 4 action results) plus a persistent long-term memory:
   notes the survivor chooses to "remember", saved with the story and kept across sessions. The long-term store is
   capped at the 10 most recent notes (8 sent per request), and older notes and events are dropped rather than
-  summarised or retrieved, so survivors can still lose track of earlier decisions. A redesigned memory layer is planned.
+  summarised or retrieved, so survivors can still lose track of earlier decisions. A redesigned memory layer, combining a knowledge graph with an
+  LLM-maintained wiki ("LLM wiki") for long-term memories, is being tested locally and is not yet committed to this
+  repository.
 - **Action handling is being reworked.** The AI currently returns actions in a fixed JSON schema
   (structured output), which the harness validates and maps to in-game operations. An MCP-based (Model Context
   Protocol) tool interface for actions is under testing and is not enabled in this build. The action set, schema and
