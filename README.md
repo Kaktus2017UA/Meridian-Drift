@@ -17,7 +17,33 @@ and scripted survival behaviour underneath. No paid API key is needed.
 | ![A survivor harvesting a hull plate](docs/screenshots/survivor_follow_cam.jpg) | ![In-game HUD with dialogue and the Earth radio box](docs/screenshots/in_game_hud.jpg) |
 | ![The planet's landscape](docs/screenshots/landscape.jpg) | ![Mission Control web control room](docs/screenshots/control_room.jpg) |
 
-> **Status:** a working prototype, run from the Unreal Editor's game mode (not a packaged game). Windows only.
+> [!WARNING]
+> **Public alpha (v0.1.0). This project is under active development.** Expect breaking changes, incomplete features
+> and rough edges. See [Project status](#project-status-public-alpha) for the known technical limitations.
+
+## Project status: public alpha
+
+Meridian Drift is an experimental prototype published for preview and feedback, not a finished game. Current technical
+limitations:
+
+- **Agent memory is short-term only.** Every AI request is stateless; a survivor's context is rebuilt each turn from a
+  rolling window (the last 10 perceived events, up to 8 self-written notes and the last 4 action results). There is no
+  long-term or episodic memory, no summarisation of older events and no retrieval, so survivors can forget earlier
+  decisions and repeat themselves. A redesigned memory layer is planned.
+- **Action handling is being reworked.** The AI currently returns actions in a fixed JSON schema
+  (structured output), which the harness validates and maps to in-game operations. An MCP-based (Model Context
+  Protocol) tool interface for actions is under testing and is not enabled in this build. The action set, schema and
+  prompts will change.
+- **No stability guarantees.** Save files (`saves/*.json`), `config.json`, `catalog.json` and the local HTTP API between
+  Unreal, the harness and the control room are internal and can change between versions without migration.
+- **Editor-hosted runtime.** The game runs through the Unreal Editor in `-game` mode; the bridge depends on Unreal's
+  Python plugin, so there is no packaged/shipping build yet.
+- **Limited testing.** Tested on one Windows 11 configuration (RTX 5070, Intel Arc iGPU, 32 GB RAM) with
+  Codex `gpt-6-luna` and Ollama `qwen3:4b`. Other GPUs, models and AI providers may behave differently.
+- **Codex integration relies on the Codex CLI's current behaviour** (`codex exec`, its JSON event stream and feature
+  flags). CLI updates can break it; the harness then falls back to the local model or scripts.
+
+Bug reports and suggestions are welcome as GitHub issues.
 
 ## What it does
 
