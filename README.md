@@ -26,10 +26,11 @@ and scripted survival behaviour underneath. No paid API key is needed.
 Meridian Drift is an experimental prototype published for preview and feedback, not a finished game. Current technical
 limitations:
 
-- **Agent memory is short-term only.** Every AI request is stateless; a survivor's context is rebuilt each turn from a
-  rolling window (the last 10 perceived events, up to 8 self-written notes and the last 4 action results). There is no
-  long-term or episodic memory, no summarisation of older events and no retrieval, so survivors can forget earlier
-  decisions and repeat themselves. A redesigned memory layer is planned.
+- **Agent memory is bounded.** Every AI request is stateless; a survivor's context is rebuilt each turn from a
+  short-term window (the last 10 perceived events and the last 4 action results) plus a persistent long-term memory:
+  notes the survivor chooses to "remember", saved with the story and kept across sessions. The long-term store is
+  capped at the 10 most recent notes (8 sent per request), and older notes and events are dropped rather than
+  summarised or retrieved, so survivors can still lose track of earlier decisions. A redesigned memory layer is planned.
 - **Action handling is being reworked.** The AI currently returns actions in a fixed JSON schema
   (structured output), which the harness validates and maps to in-game operations. An MCP-based (Model Context
   Protocol) tool interface for actions is under testing and is not enabled in this build. The action set, schema and
