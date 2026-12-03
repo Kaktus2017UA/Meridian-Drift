@@ -58,7 +58,10 @@ You can switch between Codex models, local models and scripts at any time in the
 ## Installation
 
 ### 1. Get the project
+Use a **short folder path** (under 100 characters, for example `C:\Projects\Meridian-Drift`): some asset files have
+long names and Windows refuses paths over 260 characters.
 ```powershell
+cd C:\Projects
 git clone https://github.com/Kaktus2017UA/Meridian-Drift.git
 cd Meridian-Drift
 ```
